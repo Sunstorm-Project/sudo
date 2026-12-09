@@ -1,7 +1,7 @@
 PKG="SSTsudo"
 NAME="sudo - Execute commands as another user"
 ARCH="sparc"
-VERSION="1.9.16,REV=1"
+VERSION="1.9.17p2,REV=1"
 CATEGORY="application"
 VENDOR="Sunstorm Project"
 BASEDIR="/opt/sst"

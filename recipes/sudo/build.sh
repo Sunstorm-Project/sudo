@@ -45,7 +45,6 @@ build_sudo() {
         --sysconfdir=/opt/sst/etc \
         --with-rundir=/var/run/sudo \
         --without-pam \
-        --disable-hardening \
         CC="${CC}" \
         CXX="${CXX}" \
         AR="${AR}" \
