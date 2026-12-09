@@ -1,7 +1,7 @@
 PKG_CODE="SSTsudo"
 VERSION="1.9.17p2"
 URL="https://www.sudo.ws/dist/sudo-1.9.17p2.tar.gz"
-SHA256=""
+SHA256="4a38a1ab3adb1199257edc2a7c4a2bd714665eb605b04368843b06dada2cfcfb"
 
 build_sudo() {
     banner "Building: sudo ${VERSION}"
