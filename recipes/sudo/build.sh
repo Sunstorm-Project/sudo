@@ -36,6 +36,8 @@ build_sudo() {
     # runtime tests).
     source_sst_cache
 
+    # Solaris 7 uses libsolcompat for the GCC stack-protector runtime.
+    local stack_protector_specs="${PACKAGES_DIR}/sudo/stack-protector.specs"
     log "  Configuring sudo..."
     "${WORK}/sudo-${VERSION}/configure" \
         --host="${TARGET}" \
@@ -56,7 +58,7 @@ build_sudo() {
         CPPFLAGS="${COMMON_CPPFLAGS} -D_PATH_VI=\\\"/usr/bin/vi\\\"" \
         CFLAGS="${COMMON_CFLAGS}" \
         CXXFLAGS="${COMMON_CFLAGS}" \
-        LDFLAGS="${COMMON_LDFLAGS} ${COMMON_LIBS}" \
+        LDFLAGS="${COMMON_LDFLAGS} -specs=${stack_protector_specs} ${COMMON_LIBS}" \
         > "${LOGS}/sudo-configure.log" 2>&1 \
     || {
         log "  Configure FAILED. Last 50 lines:"
